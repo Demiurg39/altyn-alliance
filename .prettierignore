@@ -1,0 +1,9 @@
+node_modules/
+server/node_modules/
+server/backups/
+server/DEMO_ACCOUNTS.md
+server/package-lock.json
+app/data.js
+repomix-output.xml
+mockups/
+data/

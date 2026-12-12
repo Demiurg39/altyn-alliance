@@ -1,0 +1,4 @@
+node_modules/
+backups/
+DEMO_ACCOUNTS.md
+.env

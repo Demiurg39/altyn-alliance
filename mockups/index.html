@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лагерь — макеты главных экранов · Альянс Алтын</title>
+<link rel="icon" href="assets/favicon-color.svg">
+<style>
+@font-face{font-family:'Onest';src:url('assets/Onest-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-display:swap}
+:root{
+  --y:#FCB018;--o:#FF760D;--k:#121212;--d:#262626;--g3:#333333;--g6:#646464;--ga:#A7A7A7;
+  --line:#EAEAEA;--bg:#F4F4F4;--soft:#FFE2A7;--pend:#FFECC5;--norma:#00948D;--av:#E22D00;
+  --num:'Lato','Onest',system-ui,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',system-ui,sans-serif;background:#D9D9D9;color:var(--k);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.caps{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:16px;height:16px}
+
+/* ===== Board ===== */
+.board-head{background:var(--k);color:#fff;padding:28px 48px 0;position:relative;overflow:hidden}
+.bh-top{display:flex;align-items:center;gap:24px}
+.bh-top img{height:40px}
+.bh-rule{flex:1;height:1px;background:#3a3a3a;position:relative}
+.bh-meta{color:var(--ga)}
+.bh-title{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:40px 0 32px}
+.bh-title h1{font-weight:400;font-size:56px;line-height:1.04;letter-spacing:-.02em}
+.bh-title h1 span{color:var(--y)}
+.bh-title p{color:var(--ga);font-size:16px;line-height:1.5;max-width:520px;margin-top:12px}
+.roles{display:flex;gap:8px;background:#1d1d1d;border-radius:100px;padding:6px}
+.roles button{padding:12px 22px;border-radius:100px;font-size:15px;color:#cfcfcf;transition:background .3s var(--ease),color .3s var(--ease);display:flex;gap:8px;align-items:center}
+.roles button:hover{color:#fff}
+.roles button.on{background:var(--y);color:var(--k)}
+.plusrow{display:flex;justify-content:space-between;align-items:center;height:40px;border-top:1px solid #333;margin:0 -48px;padding:0 28px}
+.plus{width:12px;height:12px;position:relative}
+.plus:before,.plus:after{content:"";position:absolute;background:var(--o)}
+.plus:before{left:0;right:0;top:5px;height:2px}.plus:after{top:0;bottom:0;left:5px;width:2px}
+.plus.g:before,.plus.g:after{background:#555}
+
+.stage{padding:40px 48px 80px}
+.sec-label{display:flex;align-items:center;gap:16px;margin:0 0 20px}
+.sec-label .caps{color:var(--o);white-space:nowrap}
+.sec-label .ln{flex:1;height:1px;background:#bdbdbd}
+.sec-label .snote{color:var(--g6);font-size:14px;white-space:nowrap}
+.view{display:none}.view.on{display:block}
+
+/* ===== Desktop frame ===== */
+.dwrap{position:relative}
+.dframe{width:1440px;height:900px;background:var(--bg);border-radius:24px;overflow:hidden;display:flex;transform-origin:0 0;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.side{width:252px;background:var(--k);color:#fff;display:flex;flex-direction:column;padding:24px 16px}
+.side .logo{height:34px;margin:4px 8px 28px;align-self:flex-start}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#cfcfcf;font-size:15px;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease);cursor:pointer}
+.nav a:hover{background:#1f1f1f;color:#fff}
+.nav a.on{background:var(--y);color:var(--k)}
+.nav a .ct{margin-left:auto;font-size:12px;background:#2c2c2c;color:#fff;border-radius:100px;padding:2px 8px}
+.nav a.on .ct{background:var(--k)}
+.nav a .ct.o{background:var(--o);color:#fff}
+.nav .grp{color:#6d6d6d;margin:20px 12px 8px}
+.side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.srv{background:#1c1c1c;border-radius:16px;padding:14px;font-size:13px;line-height:1.4;color:#cfcfcf}
+.srv b{display:flex;align-items:center;gap:8px;color:#fff;font-weight:500;font-size:14px;margin-bottom:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--norma);flex:none;box-shadow:0 0 0 3px rgba(0,148,141,.25)}
+.me{display:flex;gap:10px;align-items:center;padding:4px 8px}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.me div{font-size:14px;line-height:1.3}.me small{color:var(--ga);font-size:12px}
+
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:12px;padding:20px 28px;}
+.top h2{font-weight:400;font-size:32px;letter-spacing:-.01em}
+.top .date{color:var(--g6);font-size:14px;margin-top:2px}
+.seg{display:flex;background:#fff;border-radius:100px;padding:4px;margin-left:8px}
+.seg button{white-space:nowrap;padding:8px 16px;border-radius:100px;font-size:14px;color:var(--g6);transition:background .3s var(--ease),color .3s var(--ease)}
+.seg button.on{background:var(--d);color:#fff}
+.top .date{white-space:nowrap}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;height:44px;padding:0 14px;flex:1;min-width:120px;max-width:260px;white-space:nowrap;overflow:hidden;color:var(--ga);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:16px;font-size:15px;transition:background .3s var(--ease),color .3s var(--ease);white-space:nowrap}
+.btn.p{background:var(--y);color:var(--k)}.btn.p:hover{background:var(--g3);color:#fff}
+.btn.dk{background:var(--d);color:#fff}.btn.dk:hover{background:#000}
+.btn.w{background:#fff}.btn.w:hover{background:var(--line)}
+.btn.sm{height:34px;padding:0 14px;border-radius:12px;font-size:13px}
+.iconbtn{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;position:relative}
+.iconbtn .bdg{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--o)}
+
+.content{flex:1;padding:0 28px 24px;display:grid;grid-template-columns:1fr 392px;grid-template-rows:auto 1fr;gap:16px;min-height:0}
+.kpis{grid-column:1/3;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1fr;gap:16px}
+.kpi{background:#fff;border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.kpi .caps{color:var(--g6)}
+.kpi .big{font-family:var(--num);font-size:44px;line-height:1;font-weight:400;letter-spacing:-.01em}
+.kpi .big small{font-size:18px;color:var(--ga);font-family:'Onest'}
+.kpi .sub{font-size:13px;color:var(--g6);margin-top:auto;display:flex;gap:6px;align-items:center}
+.kpi.dark{background:var(--k);color:#fff}.kpi.dark .caps,.kpi.dark .sub{color:var(--ga)}
+.kpi.yel{background:var(--y)}.kpi.yel .caps,.kpi.yel .sub{color:var(--g3)}
+.bar{height:6px;border-radius:6px;background:#2f2f2f;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.split{display:flex;gap:18px;margin-top:2px}
+.split div{display:flex;flex-direction:column}
+.split .num{font-size:30px;line-height:1.1}
+.split small{font-size:12px;color:var(--g3)}
+
+.card{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;min-height:0}
+.card-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.card-h h3{font-size:20px;font-weight:500;letter-spacing:-.005em}
+.card-h .more{margin-left:auto;font-size:13px;color:var(--g6);display:flex;align-items:center;gap:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:100px;border:1px solid var(--line);font-size:13px;color:var(--g3);transition:all .3s var(--ease)}
+.tab:hover{border-color:var(--ga)}
+.tab.on{background:var(--d);border-color:var(--d);color:#fff}
+.tab small{color:var(--ga);margin-left:4px}
+
+/* Room map */
+.fund{grid-row:2}
+.fund-tools{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.legend{display:flex;gap:14px;margin-left:auto;font-size:12px;color:var(--g6)}
+.legend span{display:flex;align-items:center;gap:6px}
+.lg{width:14px;height:8px;border-radius:3px}
+.floors{overflow:auto;flex:1;min-height:0;padding-right:4px}
+.floor{margin-bottom:14px}
+.floor-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:var(--g6)}
+.floor-h b{color:var(--k);font-weight:500;font-size:14px}
+.ftag{font-size:11px;padding:3px 8px;border-radius:100px;background:var(--pend);color:var(--g3)}
+.ftag.w{background:var(--o);color:#fff}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.room{background:var(--bg);border-radius:12px;padding:8px 9px 9px;cursor:pointer;border:1.5px solid transparent;transition:border-color .2s var(--ease),background .2s var(--ease);text-align:left}
+.room:hover{border-color:var(--ga)}
+.room.sel{border-color:var(--k);background:#fff}
+.room .rt{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;margin-bottom:7px}
+.sh{font-size:10px;font-weight:600;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:#fff;color:var(--g3)}
+.sh.n{background:var(--d);color:var(--y)}
+.beds{display:flex;gap:3px}
+.bed{flex:1;height:9px;border-radius:3px;background:var(--g3)}
+.bed.free{background:#fff;box-shadow:inset 0 0 0 1px var(--ga)}
+.bed.out{background:var(--o)}
+.bed.guest{background:var(--y)}
+.room.rep{background:repeating-linear-gradient(135deg,#fff 0 6px,#fbe3dc 6px 12px);border-color:rgba(226,45,0,.35)}
+.room.rep .rt{color:var(--av)}
+.room.rep .bed{background:transparent;box-shadow:inset 0 0 0 1px rgba(226,45,0,.5)}
+
+/* Right column */
+.rcol{grid-row:2;display:flex;flex-direction:column;gap:16px;min-height:0}
+.shift{background:var(--k);color:#fff}
+.shift .card-h h3{color:#fff}
+.shift .card-h .more{color:var(--ga)}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.35}
+.step .ok{width:22px;height:22px;border-radius:50%;background:var(--norma);display:grid;place-items:center;flex:none}
+.step .ok.w{background:var(--o)}
+.step small{color:var(--ga);display:block;font-size:12px}
+.need{background:#1f1f1f;border-radius:16px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.need .row{display:flex;align-items:center;gap:10px;font-size:13px}
+.need .row div{flex:1;line-height:1.3}
+.need .row small{color:var(--ga)}
+.need .row .sug{color:var(--y);font-weight:500}
+.ai{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:2px 7px;border-radius:100px;background:var(--pend);color:var(--g3)}
+.shift .ai{background:#332a14;color:var(--y)}
+.tk{flex:1;min-height:0}
+.tlist{display:flex;flex-direction:column;gap:2px;overflow:auto;min-height:0}
+.t{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:flex-start}
+.t:last-child{border:0}
+.t .rm{font-family:var(--num);font-weight:700;font-size:14px;background:var(--bg);border-radius:10px;padding:6px 0;width:58px;text-align:center;flex:none}
+.t .bd{flex:1;min-width:0;font-size:14px;line-height:1.35}
+.t .bd small{color:var(--g6);font-size:12px;display:flex;gap:8px;align-items:center;margin-top:3px}
+.badge{font-size:11px;font-weight:500;padding:3px 9px;border-radius:100px;white-space:nowrap}
+.b-new{background:var(--o);color:#fff}
+.b-work{background:var(--pend);color:var(--g3)}
+.b-done{background:rgba(0,148,141,.12);color:var(--norma)}
+.b-urg{background:var(--av);color:#fff}
+
+/* drawer */
+.drawer{position:absolute;top:0;right:0;bottom:0;width:420px;background:#fff;box-shadow:-20px 0 60px rgba(0,0,0,.12);transform:translateX(105%);transition:transform .25s var(--ease);padding:24px;display:flex;flex-direction:column;gap:16px;z-index:5;overflow:auto}
+.drawer.on{transform:none}
+.dr-h{display:flex;align-items:flex-start;gap:12px}
+.dr-h h3{font-family:var(--num);font-size:40px;font-weight:400;line-height:1}
+.dr-h p{color:var(--g6);font-size:14px;margin-top:6px}
+.dr-h .x{margin-left:auto;width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.bedcard{background:var(--bg);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bedcard .bh{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--g6)}
+.person{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.3}
+.person .ava{width:32px;height:32px;font-size:12px}
+.person .ava.h{background:#fff;color:var(--g6);box-shadow:inset 0 0 0 1px var(--line)}
+.person small{color:var(--g6);font-size:12px;display:block}
+.dr-sec{font-size:13px;color:var(--g6);display:flex;flex-direction:column;gap:8px}
+.inv{display:flex;justify-content:space-between;font-size:14px;color:var(--k);padding:8px 0;border-bottom:1px solid var(--line)}
+.dr-act{display:flex;gap:8px;margin-top:auto}
+.dr-act .btn{flex:1}
+
+/* ===== Phones ===== */
+.phones{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.pcol{display:flex;flex-direction:column;gap:14px}
+.pcap{font-size:14px;color:var(--g3);max-width:390px;line-height:1.45}
+.pcap b{display:block;font-weight:500;font-size:16px;color:var(--k);margin-bottom:2px}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:48px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.sbar{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:15px;font-weight:600;flex:none}
+.sbar .r{display:flex;gap:6px;align-items:center}
+.pscroll{flex:1;overflow:auto;padding:0 16px 110px}
+.pscroll::-webkit-scrollbar{display:none}
+.ph-top{display:flex;align-items:center;gap:10px;padding:6px 0 16px}
+.ph-top img{height:28px}
+.ph-top .camp{font-size:13px;line-height:1.25}
+.ph-top .camp small{color:var(--g6);display:flex;align-items:center;gap:6px}
+.ph-top .iconbtn{margin-left:auto;width:40px;height:40px}
+.hello{font-size:28px;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin-bottom:14px}
+.hello span{color:var(--g6)}
+.mybed{background:var(--k);color:#fff;border-radius:24px;padding:20px;position:relative;overflow:hidden}
+.mybed .caps{color:var(--y)}
+.mybed .rn{font-family:var(--num);font-size:56px;line-height:1;margin:8px 0 4px;letter-spacing:-.01em}
+.mybed .loc{color:var(--ga);font-size:14px}
+.mybed .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mybed .cell{background:#1f1f1f;border-radius:16px;padding:12px}
+.mybed .cell small{color:var(--ga);font-size:12px;display:block;margin-bottom:4px}
+.mybed .cell div{font-size:15px;line-height:1.25}
+.prog{margin-top:14px}
+.prog .pl{display:flex;justify-content:space-between;font-size:12px;color:var(--ga);margin-bottom:6px}
+.prog .bar{background:#2f2f2f;height:6px}
+.mybed .deco{position:absolute;right:18px;top:18px;display:flex;gap:26px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.act{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:22px;text-align:left;font-size:15px;line-height:1.25;transition:background .3s var(--ease)}
+.act:hover{background:#fafafa}
+.act .ic{width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center}
+.act.y{background:var(--y)}.act.y .ic{background:rgba(255,255,255,.45)}
+.act small{color:var(--g6);font-size:12px;display:block;margin-top:2px}
+.act.y small{color:var(--g3)}
+.pcard{background:#fff;border-radius:24px;padding:16px;margin-bottom:12px}
+.pcard .card-h{margin-bottom:10px}
+.pcard .card-h h3{font-size:17px}
+.track{display:flex;gap:6px;margin:12px 0 8px}
+.track i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.track i.on{background:var(--y)}
+.track-l{display:flex;justify-content:space-between;font-size:12px;color:var(--g6)}
+.track-l b{color:var(--k);font-weight:500}
+.sess{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sess:first-of-type{border-top:0}
+.sess .tm{font-family:var(--num);font-size:15px;width:54px;line-height:1.2}
+.sess .tm small{display:block;color:var(--ga);font-size:12px}
+.sess .info{flex:1;font-size:14px;line-height:1.3}
+.sess .info small{display:block;color:var(--g6);font-size:12px}
+.cap{display:flex;gap:2px;margin-top:6px}
+.cap i{flex:1;height:4px;border-radius:2px;background:var(--g3)}
+.cap i.f{background:var(--line)}
+.tabbar{position:absolute;left:12px;right:12px;bottom:14px;height:72px;background:var(--k);border-radius:28px;display:flex;align-items:center;justify-content:space-around;padding:0 8px}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#9b9b9b;padding:8px 10px;border-radius:16px;min-width:64px}
+.tabbar button.on{color:var(--y)}
+.ph-head{display:flex;align-items:center;gap:12px;padding:6px 0 16px}
+.ph-head h3{font-size:24px;font-weight:400}
+.back{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.fld{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+.fld .lbl{font-size:13px;color:var(--g6);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.roomfix{display:flex;align-items:center;gap:12px}
+.roomfix .num{font-size:28px}
+.roomfix small{color:var(--g6);font-size:13px;display:block}
+.cat{padding:10px 14px;border-radius:100px;background:var(--bg);font-size:14px;transition:background .3s var(--ease)}
+.cat.on{background:var(--d);color:#fff}
+.photos{display:flex;gap:8px}
+.ph{width:84px;height:84px;border-radius:16px;background:linear-gradient(160deg,#cfd5da,#8f98a3);position:relative;overflow:hidden}
+.ph:after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:34px;border-radius:8px 8px 0 0;background:rgba(255,255,255,.35)}
+.ph.add{background:var(--bg);display:grid;place-items:center;border:1.5px dashed var(--ga);color:var(--g6)}
+.ph.add:after{display:none}
+.ta{font-size:15px;line-height:1.45;min-height:66px;color:var(--k)}
+.aihint{background:var(--pend);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.4;display:flex;gap:10px;margin-bottom:12px}
+.aihint b{font-weight:500}
+.pbtn{position:absolute;left:16px;right:16px;bottom:24px;height:56px;border-radius:16px;background:var(--y);font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.days{display:flex;gap:6px;margin-bottom:12px}
+.day{flex:1;background:#fff;border-radius:14px;padding:8px 0;text-align:center;font-size:12px;color:var(--g6)}
+.day b{display:block;font-family:var(--num);font-size:17px;color:var(--k);font-weight:400}
+.day.on{background:var(--d);color:var(--ga)}.day.on b{color:#fff}
+.sgtabs{display:flex;background:#fff;border-radius:100px;padding:4px;margin-bottom:12px}
+.sgtabs button{flex:1;padding:9px;border-radius:100px;font-size:14px;color:var(--g6)}
+.sgtabs button.on{background:var(--y);color:var(--k)}
+.slot{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:var(--bg);margin-top:8px}
+.slot .tm{font-family:var(--num);font-size:15px;width:84px}
+.slot .info{flex:1;font-size:13px;line-height:1.3}
+.slot .info small{display:block;color:var(--g6);font-size:12px}
+.slot.busy{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.slot.free{background:var(--soft)}
+.warn{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--g6)}
+.offline{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--g6);justify-content:center;margin:6px 0 4px}
+.guest-hero{background:var(--y);border-radius:24px;padding:20px;position:relative}
+.guest-hero .caps{color:var(--g3)}
+.guest-hero .rn{font-family:var(--num);font-size:48px;line-height:1;margin:8px 0 4px}
+.guest-hero p{font-size:14px;color:var(--g3);line-height:1.4}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.kv span{color:var(--g6)}
+
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.note{background:#fff;border-radius:24px;padding:22px;font-size:14px;line-height:1.5;color:var(--g3)}
+.note h4{font-weight:500;font-size:18px;color:var(--k);margin:10px 0 8px}
+.note .caps{color:var(--o)}
+@media (max-width:1100px){.notes{grid-template-columns:1fr}.sec-label .snote{display:none}.bh-title{flex-direction:column;align-items:flex-start}}
+.note ul{padding-left:18px}.note li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<header class="board-head">
+  <div class="bh-top">
+    <img src="assets/logo-color-white.svg" alt="Альянс Алтын">
+    <div class="bh-rule"></div>
+    <span class="caps bh-meta">Кейс-чемпионат · Разработка продукта · Декабрь 2026</span>
+  </div>
+  <div class="bh-title">
+    <div>
+      <h1>Платформа вахтовых лагерей<br><span>Главные экраны</span></h1>
+      <p>Пионерский лагерь (1800 м) и Лагерь 2700. Номерной фонд, расселение по спискам вахты, заявки по номерам, спорт. Данные на утро 10.12.2026 из материалов кейса.</p>
+    </div>
+    <nav class="roles" id="roles">
+      <button data-v="kom" class="on">Комендант <span class="caps" style="opacity:.6">десктоп</span></button>
+      <button data-v="vah">Вахтовик <span class="caps" style="opacity:.6">телефон</span></button>
+      <button data-v="gst">Гость</button>
+    </nav>
+  </div>
+  <div class="plusrow"><i class="plus"></i><i class="plus g"></i><i class="plus g"></i><i class="plus g"></i><i class="plus g"></i><i class="plus"></i></div>
+</header>
+
+<main class="stage">
+
+<!-- ================= КОМЕНДАНТ ================= -->
+<section class="view on" id="v-kom">
+  <div class="sec-label"><span class="caps">01 · Комендант · Обзор</span><span class="ln"></span><span class="snote">Нажмите на комнату, чтобы открыть карточку номера</span></div>
+  <div class="dwrap" id="dwrap">
+  <div class="dframe" id="dframe">
+    <aside class="side">
+      <img class="logo" src="assets/logo-color-white.svg" alt="Альянс Алтын">
+      <nav class="nav">
+        <a class="on"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Обзор</a>
+        <a><svg class="i" viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Номерной фонд</a>
+        <a><svg class="i" viewBox="0 0 24 24"><path d="M2 18V7"/><path d="M2 14h20v4"/><path d="M22 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="10.5" r="2"/></svg>Расселение<span class="ct o">12.12</span></a>
+        <a><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Заявки<span class="ct o">14</span></a>
+        <a><svg class="i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>Инвентарь</a>
+        <a><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Гости<span class="ct">9</span></a>
+        <a><svg class="i" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Спорт</a>
+        <div class="caps grp">Настройки</div>
+        <a><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Корпуса и комнаты</a>
+        <a><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Мастера</a>
+      </nav>
+      <div class="bottom">
+        <div class="srv"><b><span class="dot"></span>Локальный сервер</b>ЗИФ Джеруй · сеть лагеря. Работает без интернета, синхронизация 09:41</div>
+        <div class="me"><div class="ava">ЖТ</div><div>Жумабекова Т.<br><small>Комендант · Пионерский</small></div></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="top">
+        <div><h2>Обзор</h2><div class="date">Чт, 10 декабря 2026 · до пересменки 2 дня</div></div>
+        <div class="seg" id="campseg">
+          <button data-c="all">Оба лагеря</button>
+          <button data-c="П" class="on">Пионерский · 1800</button>
+          <button data-c="Л">Лагерь 2700</button>
+        </div>
+        <div class="search"><svg class="i s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>ФИО, таб. № или комната</div>
+        <button class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg"></span></button>
+        <button class="btn p"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Загрузить список вахты</button>
+      </div>
+
+      <div class="content">
+        <div class="kpis" id="kpis"></div>
+
+        <div class="card fund">
+          <div class="card-h"><h3>Номерной фонд</h3><div class="tabs" id="ktabs" style="margin-left:12px"></div>
+            <span class="more">Открыть раздел <svg class="i s" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          <div class="fund-tools">
+            <div class="legend" style="margin-left:0">
+              <span><i class="lg" style="background:var(--g3)"></i>Занято</span>
+              <span><i class="lg" style="background:#fff;box-shadow:inset 0 0 0 1px var(--ga)"></i>Свободно</span>
+              <span><i class="lg" style="background:var(--o)"></i>Выезд 12.12</span>
+              <span><i class="lg" style="background:var(--y)"></i>Гость</span>
+              <span><i class="lg" style="background:repeating-linear-gradient(135deg,#fff 0 3px,#f4b7a6 3px 6px)"></i>Ремонт</span>
+              <span><span class="sh n" style="width:16px;height:16px">Н</span>Ночная смена</span>
+            </div>
+          </div>
+          <div class="floors" id="floors"></div>
+        </div>
+
+        <div class="rcol">
+          <div class="card shift">
+            <div class="card-h"><h3>Пересменка 12.12</h3><span class="more">Суббота</span></div>
+            <div class="split" style="margin-bottom:16px">
+              <div><span class="num" style="color:var(--y)">137</span><small style="color:var(--ga)">заезд</small></div>
+              <div><span class="num">135</span><small style="color:var(--ga)">выезд</small></div>
+              <div><span class="num" style="color:var(--o)">2</span><small style="color:var(--ga)">новых без места</small></div>
+            </div>
+            <div class="steps">
+              <div class="step"><span class="ok"><svg class="i s" viewBox="0 0 24 24" style="stroke:#fff;stroke-width:2.2"><path d="m5 12 5 5 9-10"/></svg></span><div>Список загружен<small>Вахта_2026-12-12.xlsx · листы «Заезд» и «Выезд»</small></div></div>
+              <div class="step"><span class="ok"><svg class="i s" viewBox="0 0 24 24" style="stroke:#fff;stroke-width:2.2"><path d="m5 12 5 5 9-10"/></svg></span><div>135 человек на закреплённые кровати<small>сменщики меняются местами, правила соблюдены</small></div></div>
+              <div class="step"><span class="ok w"><svg class="i s" viewBox="0 0 24 24" style="stroke:#fff;stroke-width:2.2"><path d="M12 7v6M12 17h.01"/></svg></span><div>2 требуют подтверждения<small>система предложила место, решение за комендантом</small></div></div>
+            </div>
+            <div class="need">
+              <div class="row"><div>Шаршенов Асан<br><small>ЗИФ · дневная · Пионерский</small></div><span class="sug num">П2-309</span><button class="btn p sm">Ок</button></div>
+              <div class="row"><div>Асанов Мирлан<br><small>Рудник · ночная · 2700</small></div><span class="sug num">Л2-219</span><button class="btn p sm">Ок</button></div>
+            </div>
+          </div>
+
+          <div class="card tk">
+            <div class="card-h"><h3>Заявки</h3><div class="tabs"><span class="tab on">Новые <small>5</small></span><span class="tab">В работе <small>9</small></span></div><span class="more">Все</span></div>
+            <div class="tlist" id="tickets"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer"></div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= ВАХТОВИК ================= -->
+<section class="view" id="v-vah">
+  <div class="sec-label"><span class="caps">02 · Вахтовик · телефон</span><span class="ln"></span><span class="snote">Веб-приложение: открывается по адресу в сети лагеря, без установки</span></div>
+  <div class="phones">
+
+    <div class="pcol">
+      <div class="phone">
+        <div class="sbar"><span>21:14</span><span class="r"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>82%</span></div>
+        <div class="pscroll">
+          <div class="ph-top"><img src="assets/favicon-color.svg" alt=""><div class="camp">Пионерский лагерь<small><span class="dot" style="width:6px;height:6px"></span>сеть лагеря · 1800 м</small></div><button class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg"></span></button></div>
+          <div class="hello">Акылбек,<br><span>смена через 46 минут</span></div>
+          <div class="mybed">
+            <div class="deco"><i class="plus"></i><i class="plus"></i></div>
+            <div class="caps">Моё место</div>
+            <div class="rn">П2-302</div>
+            <div class="loc">Кровать 2 · корпус П2, 3 этаж</div>
+            <div class="grid">
+              <div class="cell"><small>Смена</small><div>Ночная<br>20:00–08:00</div></div>
+              <div class="cell"><small>Сменщик · дома</small><div>Алымкулов<br>Азамат</div></div>
+            </div>
+            <div class="prog"><div class="pl"><span>Вахта 05.12 – 20.12</span><span>день 6 из 15</span></div><div class="bar"><i style="width:40%;background:var(--y)"></i></div></div>
+          </div>
+          <div class="acts">
+            <button class="act y"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span>Сообщить о поломке<small>Фото и номер комнаты</small></span></button>
+            <button class="act"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span><span>Спорт и площадки<small>Сегодня 3 занятия</small></span></button>
+          </div>
+          <div class="pcard">
+            <div class="card-h"><h3>Заявка № 1042</h3><span class="badge b-work" style="margin-left:auto">В работе</span></div>
+            <div style="font-size:14px;line-height:1.4">Течёт смеситель в душе<br><span style="color:var(--g6);font-size:13px">Назначен сантехник · 19:40</span></div>
+            <div class="track"><i class="on"></i><i class="on"></i><i></i></div>
+            <div class="track-l"><span>Принята</span><b>Мастер в пути</b><span>Выполнено</span></div>
+          </div>
+          <div class="pcard">
+            <div class="card-h"><h3>Спорт сегодня</h3><span class="more" style="font-size:12px;color:var(--g6);margin-left:auto">Чт, 10.12</span></div>
+            <div class="sess"><div class="tm">17:00<small>19:00</small></div><div class="info">Фитнес-зал<small>Записан · осталось 7 мест из 20</small><div class="cap" id="cap1"></div></div><span class="badge b-done">Вы идёте</span></div>
+            <div class="sess" style="opacity:.55"><div class="tm">20:30<small>22:30</small></div><div class="info">Фитнес-зал<small>Пересекается с ночной сменой</small></div></div>
+            <div class="sess" style="opacity:.55"><div class="tm">21:00<small>22:30</small></div><div class="info">Футбол · секция<small>Пересекается с ночной сменой</small></div></div>
+          </div>
+          <div class="offline"><span class="dot" style="width:6px;height:6px"></span>Работает в сети лагеря без интернета</div>
+        </div>
+        <div class="tabbar">
+          <button class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-6h6v6"/></svg>Главная</button>
+          <button><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Заявки</button>
+          <button><svg class="i" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Спорт</button>
+          <button><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Профиль</button>
+        </div>
+      </div>
+      <div class="pcap"><b>Главная</b>Своё место, смена, сменщик и срок вахты видны сразу. Две главные кнопки: поломка и спорт. Занятия во время смены приглушены.</div>
+    </div>
+
+    <div class="pcol">
+      <div class="phone">
+        <div class="sbar"><span>21:15</span><span class="r">82%</span></div>
+        <div class="pscroll">
+          <div class="ph-head"><button class="back"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h3>Новая заявка</h3></div>
+          <div class="fld">
+            <div class="lbl">Где <span style="color:var(--o)">изменить</span></div>
+            <div class="roomfix"><span class="num">П2-302</span><small>Пионерский лагерь<br>корпус П2, 3 этаж</small></div>
+          </div>
+          <div class="fld">
+            <div class="lbl">Что сломалось</div>
+            <div class="chips">
+              <span class="cat on">Сантехника</span><span class="cat">Электрика</span><span class="cat">Мебель</span><span class="cat">Отопление</span><span class="cat">ТВ и Wi-Fi</span><span class="cat">Другое</span>
+            </div>
+          </div>
+          <div class="fld">
+            <div class="lbl">Фото <span>1 из 3</span></div>
+            <div class="photos"><div class="ph"></div><div class="ph add"><svg class="i" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></div></div>
+          </div>
+          <div class="fld">
+            <div class="lbl">Описание</div>
+            <div class="ta">Течёт смеситель в душе, вода на полу возле двери</div>
+          </div>
+          <div class="aihint"><span class="ai" style="background:#fff">ИИ</span><div><b>Сантехника, срочно.</b> Вода на полу: заявка уйдёт коменданту с пометкой «срочно».</div></div>
+        </div>
+        <button class="pbtn">Отправить коменданту</button>
+      </div>
+      <div class="pcap"><b>Заявка о поломке</b>Вместо WhatsApp: номер подставляется сам, фото с камеры, категория в одно касание. Комендант назначает мастера и закрывает кнопкой «Выполнено».</div>
+    </div>
+
+    <div class="pcol">
+      <div class="phone">
+        <div class="sbar"><span>21:16</span><span class="r">81%</span></div>
+        <div class="pscroll">
+          <div class="ph-head"><button class="back"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h3>Спорт</h3></div>
+          <div class="sgtabs"><button class="on">Занятия</button><button>Площадки</button><button>Мои записи</button></div>
+          <div class="days" id="days"></div>
+          <div class="pcard">
+            <div class="card-h"><h3>Фитнес-зал</h3><span style="margin-left:auto;font-size:12px;color:var(--g6)">Осмонов Медер</span></div>
+            <div class="sess" style="opacity:.55"><div class="tm">06:00<small>07:30</small></div><div class="info">Свободное посещение<small>Во время вашей смены</small></div></div>
+            <div class="sess"><div class="tm">17:00<small>19:00</small></div><div class="info">Свободное посещение<small>20 из 20 · мест нет</small><div class="cap" id="cap3"></div></div><button class="btn w sm" style="background:var(--bg)">В лист ожидания</button></div>
+            <div class="sess" style="opacity:.55"><div class="tm">20:30<small>22:30</small></div><div class="info">Свободное посещение<small>Во время вашей смены</small></div></div>
+          </div>
+          <div class="pcard">
+            <div class="card-h"><h3>Волейбол · секция</h3><span style="margin-left:auto;font-size:12px;color:var(--g6)">Касымов Улан</span></div>
+            <div class="sess"><div class="tm">17:00<small>18:30</small></div><div class="info">Секция<small>9 из 14 · осталось 5 мест</small><div class="cap" id="cap2"></div></div><button class="btn dk sm">Записаться</button></div>
+          </div>
+          <div class="pcard">
+            <div class="card-h"><h3>Футбольное поле</h3><span style="margin-left:auto;font-size:12px;color:var(--g6)">бронь площадки</span></div>
+            <div class="slot busy"><span class="tm">15:00–16:30</span><div class="info">Цех ЗИФ<small>«Играем 5 на 5, 10 человек»</small></div></div>
+            <div class="slot free"><span class="tm">18:30–20:00</span><div class="info">Свободно<small>Можно забронировать</small></div><button class="btn dk sm">Бронь</button></div>
+            <div class="slot busy"><span class="tm">21:00–22:30</span><div class="info">Секция · Касымов Улан<small>16 из 22</small></div></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <button><svg class="i" viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-6h6v6"/></svg>Главная</button>
+          <button><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Заявки</button>
+          <button class="on"><svg class="i" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Спорт</button>
+          <button><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Профиль</button>
+        </div>
+      </div>
+      <div class="pcap"><b>Спорт</b>Расписание своего лагеря и счётчик мест. Когда мест нет, кнопка записи неактивна, можно встать в лист ожидания. Площадки бронируются на время с комментарием, остальным видно, кем и на сколько занято поле.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ГОСТЬ ================= -->
+<section class="view" id="v-gst">
+  <div class="sec-label"><span class="caps">03 · Гость · командировка и подрядчики</span><span class="ln"></span><span class="snote">Вход по номеру брони, доступ на срок проживания</span></div>
+  <div class="phones">
+    <div class="pcol">
+      <div class="phone">
+        <div class="sbar"><span>10:02</span><span class="r">90%</span></div>
+        <div class="pscroll">
+          <div class="ph-top"><img src="assets/favicon-color.svg" alt=""><div class="camp">Пионерский лагерь<small>Гость · бронь Г-073</small></div></div>
+          <div class="hello">Жыргалбек,<br><span>добро пожаловать в лагерь</span></div>
+          <div class="guest-hero">
+            <div class="caps">Ваш номер</div>
+            <div class="rn">П4-105</div>
+            <p>Корпус П4 · гости и подрядчики<br>14.12 – 20.12 · 6 ночей</p>
+          </div>
+          <div class="pcard" style="margin-top:12px">
+            <div class="kv" style="border:0"><span>Организация</span>ОсОО «ГорТехСервис»</div>
+            <div class="kv"><span>Цель</span>Капремонт мельницы ЗИФ</div>
+            <div class="kv"><span>Комендант</span>Жумабекова Т.</div>
+          </div>
+          <div class="acts" style="margin-top:0">
+            <button class="act y"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span>Сообщить о поломке</span></button>
+            <button class="act"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span><span>Спортзал<small>Запись наравне с сотрудниками</small></span></button>
+          </div>
+          <div class="pcard">
+            <div class="card-h"><h3>Памятка</h3></div>
+            <div class="kv" style="border:0"><span>Wi-Fi</span>сеть лагеря</div>
+            <div class="kv"><span>Выезд</span>20.12, с вахтовым автобусом</div>
+          </div>
+        </div>
+      </div>
+      <div class="pcap"><b>Гость</b>Урезанная версия кабинета вахтовика: номер и даты брони из списка гостей, заявки о поломке и спортзал. Без сменщика и вахтового графика.</div>
+    </div>
+  </div>
+</section>
+
+<div class="notes">
+  <div class="note"><span class="caps">Решение</span><h4>Две раскладки, одна система</h4>Комендант работает за компьютером: плотный экран с номерным фондом, пересменкой и заявками. Вахтовик и гость открывают тот же сайт с телефона в сети лагеря, без установки приложения.</div>
+  <div class="note"><span class="caps">Расселение</span><h4>Сначала закреплённые места</h4><ul><li>Сменщик заезжает на кровать своего напарника</li><li>Новичку система предлагает место по правилам: лагерь, смена в комнате, женский этаж П3, без ремонта</li><li>Не хватило мест — человек попадает в список «Без места» с причиной</li></ul></div>
+  <div class="note"><span class="caps">Статусы</span><h4>Цвета только из брендбука</h4>Занято #333, свободно белое, выезд в пересменку оранжевый #FF760D, гость жёлтый #FCB018, ремонт штриховкой «Авария» #E22D00, выполнено «Норма» #00948D.</div>
+</div>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D = window.CAMP_DATA;
+const $ = s => document.querySelector(s);
+const OUT = '12.12';
+let camp = 'П', korpus = 'П2', selRoom = null;
+
+/* role switch */
+$('#roles').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#roles button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.v));
+  fit();
+});
+
+/* scale desktop frame to fit */
+function fit() {
+  const w = $('#dwrap').clientWidth || document.body.clientWidth - 96;
+  const s = Math.min(1, w / 1440);
+  $('#dframe').style.transform = `scale(${s})`;
+  $('#dwrap').style.height = (900 * s) + 'px';
+}
+addEventListener('resize', fit);
+
+const fmt = n => n.toLocaleString('ru-RU');
+function stats(filter) {
+  let beds = 0, occ = 0, out = 0, rep = 0, free = 0;
+  D.filter(filter).forEach(r => {
+    if (r.rep) { rep++; return; }
+    r.b.forEach(b => { beds++; if (b.n) { occ++; if (b.out === OUT) out++; } else free++; });
+  });
+  return { beds, occ, out, rep, free };
+}
+
+function renderKpis() {
+  const f = camp === 'all' ? () => true : r => r.c === camp;
+  const s = stats(f);
+  const pct = Math.round(s.occ / s.beds * 100);
+  $('#kpis').innerHTML = `
+    <div class="kpi dark"><span class="caps">Занято мест</span><div class="big">${fmt(s.occ)} <small>из ${fmt(s.beds)}</small></div>
+      <div class="bar" style="margin-top:auto"><i style="width:${pct}%;background:var(--y)"></i></div><div class="sub" style="margin-top:6px">${pct}% загрузки · ${camp === 'all' ? '2 лагеря' : camp === 'П' ? 'П1–П4' : 'Л1–Л2'}</div></div>
+    <div class="kpi"><span class="caps">Свободно сейчас</span><div class="big">${s.free}</div><div class="sub">кроватей готовы к заселению</div></div>
+    <div class="kpi yel"><span class="caps">Выезд 12.12</span><div class="big">${s.out}</div><div class="sub">освободят кровать для сменщиков</div></div>
+    <div class="kpi"><span class="caps">Открытые заявки</span><div class="big">14</div><div class="sub"><span class="badge b-urg">3 срочные</span> старейшая 2 дня</div></div>
+    <div class="kpi"><span class="caps">На ремонте</span><div class="big" style="color:var(--av)">${s.rep}</div><div class="sub">${D.filter(r => r.rep && f(r)).map(r => r.r).join(', ') || 'нет комнат'}</div></div>`;
+}
+
+function renderTabs() {
+  const ks = [...new Set(D.filter(r => camp === 'all' || r.c === camp).map(r => r.k))];
+  if (!ks.includes(korpus)) korpus = ks[0];
+  $('#ktabs').innerHTML = ks.map(k => {
+    const s = stats(r => r.k === k);
+    return `<button class="tab ${k === korpus ? 'on' : ''}" data-k="${k}">${k}<small>${s.free} св.</small></button>`;
+  }).join('');
+}
+$('#ktabs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { korpus = b.dataset.k; renderTabs(); renderFloors(); } });
+
+function renderFloors() {
+  const rs = D.filter(r => r.k === korpus);
+  const floors = [...new Set(rs.map(r => r.f))].sort((a, b) => b - a);
+  $('#floors').innerHTML = floors.map(f => {
+    const fr = rs.filter(r => r.f === f);
+    const s = stats(r => r.k === korpus && r.f === f);
+    const w = fr.some(r => r.w);
+    return `<div class="floor"><div class="floor-h"><b>${f} этаж</b>${w ? '<span class="ftag w">Женский этаж</span>' : ''}<span>${s.occ} занято · ${s.free} свободно</span></div>
+      <div class="rooms">${fr.map(roomTile).join('')}</div></div>`;
+  }).join('');
+}
+function roomTile(r) {
+  const shifts = [...new Set(r.b.map(b => b.sh).filter(Boolean))];
+  const sh = shifts.includes('Н') ? '<span class="sh n">Н</span>' : shifts.includes('Д') ? '<span class="sh">Д</span>' : '';
+  const beds = r.b.map(b => `<i class="bed ${r.rep ? '' : !b.n ? 'free' : b.g ? 'guest' : b.out === OUT ? 'out' : ''}"></i>`).join('');
+  return `<button class="room ${r.rep ? 'rep' : ''} ${selRoom === r.r ? 'sel' : ''}" data-r="${r.r}"><div class="rt"><span>${r.r.split('-')[1]}</span>${r.rep ? '<span style="font-size:10px">ремонт</span>' : sh}</div><div class="beds">${beds}</div></button>`;
+}
+$('#floors').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) openRoom(b.dataset.r); });
+
+const ini = n => n.split(' ').slice(0, 2).map(x => x[0]).join('');
+function openRoom(id) {
+  selRoom = id; renderFloors();
+  const r = D.find(x => x.r === id);
+  const shift = r.b.find(b => b.sh)?.sh;
+  $('#drawer').innerHTML = `
+    <div class="dr-h"><div><span class="caps" style="color:var(--o)">${r.c === 'П' ? 'Пионерский лагерь' : 'Лагерь 2700'} · корпус ${r.k}</span><h3 style="margin-top:8px">${r.r}</h3><p>${r.f} этаж · ${r.p} ${r.p === 1 ? 'место' : r.p < 5 ? 'места' : 'мест'}</p></div><button class="x" id="dx"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="chips">${r.rep ? '<span class="badge b-urg">На ремонте</span>' : '<span class="badge b-done">Работает</span>'}${shift ? `<span class="badge b-work">${shift === 'Н' ? 'Ночная смена' : 'Дневная смена'}</span>` : ''}${r.w ? '<span class="badge b-new">Женский этаж</span>' : ''}</div>
+    ${r.b.map((b, i) => `<div class="bedcard"><div class="bh"><span>Кровать ${i + 1}</span>${b.n ? (b.out === OUT ? '<span class="badge b-new">Выезд 12.12</span>' : `<span>до ${b.out}</span>`) : '<span class="badge" style="background:#fff">Свободна</span>'}</div>
+      ${b.n ? `<div class="person"><span class="ava">${ini(b.n)}</span><div>${b.n}<small>${b.g ? 'Гость' : `Таб. № ${b.t}${b.pos ? ' · ' + b.pos : ''}`}</small></div></div>` : ''}
+      ${b.mn ? `<div class="person"><span class="ava h">${ini(b.mn)}</span><div>${b.mn}<small>${b.n ? 'Сменщик · дома' : 'Закреплено · на вахте с другой даты'}</small></div></div>` : ''}</div>`).join('')}
+    <div class="dr-sec"><span class="caps">Инвентарь</span>
+      <div class="inv"><span>Кровать × ${r.p}</span><span style="color:var(--norma)">в норме</span></div>
+      <div class="inv"><span>Шкаф</span><span style="color:var(--norma)">в норме</span></div>
+      <div class="inv"><span>Смеситель, душ</span><span style="color:var(--o)">заявка № 1042</span></div></div>
+    <div class="dr-act"><button class="btn w" style="background:var(--bg)">Нужна уборка</button><button class="btn dk">${r.rep ? 'Снять с ремонта' : 'На ремонт'}</button></div>`;
+  $('#drawer').classList.add('on');
+  $('#dx').onclick = () => { $('#drawer').classList.remove('on'); selRoom = null; renderFloors(); };
+}
+
+$('#campseg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  camp = b.dataset.c;
+  document.querySelectorAll('#campseg button').forEach(x => x.classList.toggle('on', x === b));
+  renderKpis(); renderTabs(); renderFloors();
+});
+
+/* tickets (демо: заявок в исходных данных нет) */
+const T = [
+  ['П2-214', 'Течёт смеситель, вода на полу', 'Сантехника · фото · 12 мин', 'b-urg', 'Срочно', true],
+  ['П3-207', 'Сломана ножка кровати', 'Мебель · 2-я заявка за месяц', 'b-new', 'Новая', true],
+  ['П1-105', 'Батарея еле тёплая', 'Отопление · 40 мин', 'b-new', 'Новая'],
+  ['П2-118', 'Не работает розетка у кровати 2', 'Электрика · электрик Бекболотов', 'b-work', 'В работе'],
+  ['П3-102', 'Не включается телевизор', 'ТВ · вчера', 'b-done', 'Выполнено'],
+];
+$('#tickets').innerHTML = T.map(t => `<div class="t"><span class="rm">${t[0]}</span><div class="bd">${t[1]}<small>${t[5] ? '<span class="ai">ИИ</span>' : ''}${t[2]}</small></div><span class="badge ${t[3]}">${t[4]}</span></div>`).join('');
+
+/* phone helpers */
+const capBar = (el, n, max) => { $(el).innerHTML = Array.from({ length: max }, (_, i) => `<i class="${i < n ? '' : 'f'}"></i>`).join(''); };
+capBar('#cap1', 13, 20); capBar('#cap2', 9, 14); capBar('#cap3', 20, 20);
+$('#days').innerHTML = [['Пн', 7], ['Вт', 8], ['Ср', 9], ['Чт', 10], ['Пт', 11], ['Сб', 12], ['Вс', 13]]
+  .map(([d, n]) => `<div class="day ${n === 12 ? 'on' : ''}">${d}<b>${n}</b></div>`).join('');
+
+renderKpis(); renderTabs(); renderFloors(); fit();
+
+</script>
+</body>
+</html>
